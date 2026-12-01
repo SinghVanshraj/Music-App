@@ -2,14 +2,14 @@ package com.example.music_app.data.repository
 
 import android.util.Log
 import com.example.music_app.data.remote.MusicColumns
-import com.example.music_app.domain.model.MusicEmbedrow
-import com.example.music_app.domain.model.Playlist
-import com.example.music_app.domain.model.PlaylistInsert
-import com.example.music_app.domain.model.PlaylistRow
-import com.example.music_app.domain.model.PlaylistSongInsert
-import com.example.music_app.domain.model.Song
-import com.example.music_app.domain.model.requiredSignedIn
-import com.example.music_app.domain.repository.auth.PlaylistRepository
+import com.example.music_app.domain.model.playlist.MusicEmbedrow
+import com.example.music_app.domain.model.playlist.Playlist
+import com.example.music_app.domain.model.playlist.PlaylistInsert
+import com.example.music_app.domain.model.playlist.PlaylistRow
+import com.example.music_app.domain.model.playlist.PlaylistSongInsert
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.domain.model.auth.requiredSignedIn
+import com.example.music_app.domain.repository.PlaylistRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.status.SessionStatus
@@ -64,7 +64,7 @@ class PlaylistRepositoryImpl @Inject constructor(
             .decodeSingle<PlaylistRow>()
         refresh()
         row.toDomain()
-    }
+    }.onFailure { Log.e("Playlists", "create failed", it) }
 
     override suspend fun delete(playlistId: String): Result<Unit> {
         return runCatching {
@@ -99,7 +99,7 @@ class PlaylistRepositoryImpl @Inject constructor(
         return runCatching {
             client.requiredSignedIn()
             try {
-                client.from("playlist_song").delete { filter {
+                client.from("playlist_songs").delete { filter {
                     eq("playlist_id", playlistId)
                     eq("music_id", musicId)
                 } }
@@ -115,8 +115,8 @@ class PlaylistRepositoryImpl @Inject constructor(
 
     override suspend fun getPlayList(playlistId: String): List<Song> {
         return runCatching {
-            client.from("playlist_song")
-                .select(Columns.raw("music(${MusicColumns.FIELDS}")) {
+            client.from("playlist_songs")
+                .select(Columns.raw("music(${MusicColumns.FIELDS})")) {
                     filter { eq("playlist_id", playlistId)
                     }
                     order("added_at", Order.ASCENDING)

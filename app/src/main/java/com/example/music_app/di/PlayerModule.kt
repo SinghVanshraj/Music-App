@@ -1,7 +1,7 @@
 package com.example.music_app.di
 
 import com.example.music_app.data.repository.PlayerRepositoryImpl
-import com.example.music_app.domain.repository.auth.PlayerRepository
+import com.example.music_app.domain.repository.PlayerRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

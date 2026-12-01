@@ -1,6 +1,5 @@
-package com.example.music_app.domain.model
+package com.example.music_app.domain.model.auth
 
-import com.example.music_app.domain.model.auth.NotSignedInException
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 

@@ -1,6 +1,6 @@
 package com.example.music_app.domain.usecases.library
 
-import com.example.music_app.domain.repository.auth.LikesRepository
+import com.example.music_app.domain.repository.LikesRepository
 import javax.inject.Inject
 
 class GetLikedSongsUseCase @Inject constructor(

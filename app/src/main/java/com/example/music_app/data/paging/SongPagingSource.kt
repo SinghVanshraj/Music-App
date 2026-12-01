@@ -2,8 +2,8 @@ package com.example.music_app.data.paging
 
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
-import com.example.music_app.domain.model.MusicDto
-import com.example.music_app.domain.model.Song
+import com.example.music_app.domain.model.song.MusicDto
+import com.example.music_app.domain.model.song.Song
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Columns

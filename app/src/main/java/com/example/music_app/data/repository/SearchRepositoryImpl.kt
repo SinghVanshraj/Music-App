@@ -1,8 +1,8 @@
 package com.example.music_app.data.repository
 
-import com.example.music_app.domain.model.MusicDto
-import com.example.music_app.domain.model.Song
-import com.example.music_app.domain.repository.auth.SearchRepository
+import com.example.music_app.domain.model.song.MusicDto
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.domain.repository.SearchRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Columns

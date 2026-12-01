@@ -1,4 +1,4 @@
-package com.example.music_app.ui.theme
+package com.example.music_app.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

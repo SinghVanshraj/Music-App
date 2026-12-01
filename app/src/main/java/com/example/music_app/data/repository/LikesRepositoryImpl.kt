@@ -2,12 +2,12 @@ package com.example.music_app.data.repository
 
 import android.util.Log
 import com.example.music_app.data.remote.MusicColumns
-import com.example.music_app.domain.model.LikeInsertDto
-import com.example.music_app.domain.model.LikeRow
-import com.example.music_app.domain.model.MusicEmbedrow
-import com.example.music_app.domain.model.Song
+import com.example.music_app.domain.model.song.LikeInsertDto
+import com.example.music_app.domain.model.playlist.LikeRow
+import com.example.music_app.domain.model.playlist.MusicEmbedrow
+import com.example.music_app.domain.model.song.Song
 import com.example.music_app.domain.model.auth.NotSignedInException
-import com.example.music_app.domain.repository.auth.LikesRepository
+import com.example.music_app.domain.repository.LikesRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.status.SessionStatus
@@ -69,6 +69,7 @@ class LikesRepositoryImpl @Inject constructor(
             }
             !wasLiked
         }.onFailure {
+            Log.e("Likes", "toggle failed", it)
             _likedIds.update { if (wasLiked) it + musicId else it - musicId }
         }
     }

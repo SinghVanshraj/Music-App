@@ -2,9 +2,9 @@ package com.example.music_app.presentation.library
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.music_app.domain.model.Playlist
-import com.example.music_app.domain.model.Song
-import com.example.music_app.domain.repository.auth.PlaylistRepository
+import com.example.music_app.domain.model.playlist.Playlist
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.domain.repository.PlaylistRepository
 import com.example.music_app.domain.usecases.library.AddToPlaylistUseCase
 import com.example.music_app.domain.usecases.library.CreatePlaylistUseCase
 import com.example.music_app.domain.usecases.library.DeletePlaylistUseCase
@@ -49,7 +49,11 @@ class LibraryViewModel @Inject constructor(
 
     private val _messages = Channel<String>(Channel.BUFFERED)
     val message = _messages.receiveAsFlow()
-
+    init {
+        viewModelScope.launch {
+            likedIds.collect { loadLikedSongs() }
+        }
+    }
     private fun say(text: String) { _messages.trySend(text) }
     private fun Throwable.text() = message ?: "Something went wrong"
 
@@ -59,7 +63,10 @@ class LibraryViewModel @Inject constructor(
 
     fun loadPlaylistSongs(id: String) {
         viewModelScope.launch {
-            _playlists.value = getPlaylistSongsUseCase(id)
+            android.util.Log.d("Playlists", "VM load id=$id")
+            val songs = getPlaylistSongsUseCase(id)
+            android.util.Log.d("Playlists", "VM got ${songs.size} songs")
+            _playlists.value = songs
         }
     }
 
@@ -75,7 +82,7 @@ class LibraryViewModel @Inject constructor(
         viewModelScope.launch {
             createPlaylistUseCase(name)
                 .onSuccess { p->
-                    addToPlaylistUseCase(p.id, p.title)
+                    addToPlaylistUseCase(p.id, song.id)
                         .onSuccess { say("Added to \"${name}\"") }
                         .onFailure { say(it.text()) }
                 }

@@ -9,6 +9,7 @@ import com.example.music_app.domain.usecases.auth.ObserveSessionUseCase
 import com.example.music_app.domain.usecases.auth.SignInUseCase
 import com.example.music_app.domain.usecases.auth.SignOutUseCase
 import com.example.music_app.domain.usecases.auth.SignUpUseCase
+import com.example.music_app.domain.usecases.auth.VerifyEmailUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,6 +25,7 @@ class AuthViewModel @Inject constructor(
     private val signUpUseCase: SignUpUseCase,
     private val signOutUseCase: SignOutUseCase,
     private val continueAsGuestUseCase: ContinueAsGuestUseCase,
+    private val verifyEmailUseCase: VerifyEmailUseCase,
     observeSessionUseCase: ObserveSessionUseCase,
     observeGuestModeUseCase: ObserveGuestModeUseCase
 ): ViewModel() {
@@ -54,8 +56,18 @@ class AuthViewModel @Inject constructor(
         )
     }
 
-    fun signIn(email: String,password: String) = submit { signInUseCase(email,password) }
-    fun signUp(email: String, password: String) = submit { signUpUseCase(email,password) }
+    private var pendingPassword: String? = null
+
+    fun signIn(email: String,password: String) = submit { signInUseCase(email.trim(),password.trim()) }
+    fun signUp(email: String, password: String) {
+        runCatching { submit(
+            onSucess = {
+                pendingPassword = password
+                _uiState.update { it.copy(pendingVerificationEmail = email) }
+            }
+        ) { signUpUseCase(email.trim(), password.trim()) } }
+
+    }
     fun continueAsGuest() { viewModelScope.launch { continueAsGuestUseCase() } }
     fun signOut() {
         viewModelScope.launch { signOutUseCase() }
@@ -64,12 +76,29 @@ class AuthViewModel @Inject constructor(
         _uiState.update { it.copy(error = null) }
     }
 
+    fun continueAfterVerification() {
+        val email = _uiState.value.pendingVerificationEmail ?: return
+        val password = pendingPassword ?: return
 
-    private fun submit(block: suspend () -> Result<Unit>) {
+        submit(
+            onSucess = { pendingPassword = null; _uiState.update { it.copy(pendingVerificationEmail = null) }}
+        ) { signInUseCase(email.trim(), password.trim()) }
+    }
+
+    fun resend() {
+        val email = _uiState.value.pendingVerificationEmail ?: return
+        submit { verifyEmailUseCase(email = email) }
+    }
+
+    fun cancelVerification() {
+        pendingPassword = null
+        _uiState.update { it.copy(pendingVerificationEmail = null) }
+    }
+    private fun submit(onSucess:() -> Unit = {},block: suspend () -> Result<Unit>) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
             block()
-                .onSuccess { _uiState.update { s -> s.copy(isLoading = false) } }
+                .onSuccess { _uiState.update { s -> s.copy(isLoading = false) }; onSucess() }
                 .onFailure { e -> _uiState.update {
                     s -> s.copy(isLoading = false, error = e.message ?:e.toString())
                 } }

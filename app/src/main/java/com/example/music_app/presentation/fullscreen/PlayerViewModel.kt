@@ -2,8 +2,8 @@ package com.example.music_app.presentation.fullscreen
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.music_app.domain.model.Song
-import com.example.music_app.domain.repository.auth.PlayerRepository
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.domain.repository.PlayerRepository
 import com.example.music_app.domain.usecases.player.LoopIsActiveUseCase
 import com.example.music_app.domain.usecases.player.PlayAllUseCase
 import com.example.music_app.domain.usecases.player.PlayFromQueueUseCase

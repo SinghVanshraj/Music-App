@@ -1,8 +1,7 @@
 package com.example.music_app.domain.usecases.search
 
-import androidx.room.Query
-import com.example.music_app.domain.model.Song
-import com.example.music_app.domain.repository.auth.SearchRepository
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.domain.repository.SearchRepository
 import javax.inject.Inject
 
 class SearchUseCase @Inject constructor(

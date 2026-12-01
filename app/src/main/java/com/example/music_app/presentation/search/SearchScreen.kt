@@ -19,98 +19,135 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.music_app.domain.model.Song
-import com.example.music_app.ui.components.SearchResultItemRow
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.components.SearchResultItemRow
+import com.example.music_app.utils.adaptiveBodySp
+import com.example.music_app.utils.adaptiveHorizontalPadding
+import com.example.music_app.utils.adaptiveSubtitleSp
+import com.example.music_app.utils.adaptiveTitleSp
 
 @Composable
 fun SearchScreen(
     viewModel: SearchViewModel,
-    onClick: (Song) -> Unit
+    onClick: (Song) -> Unit,
+    onAddSongToPlaylistClick: (Song) -> Unit
 ) {
     val query by viewModel.searchQuery.collectAsStateWithLifecycle()
     val searchResult by viewModel.searchResult.collectAsStateWithLifecycle()
     val genres = listOf("Pop", "Hip-Hop", "Rock", "Electronic", "Indie", "R&B", "Jazz", "Classical")
 
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(16.dp)) {
-        Text("Search", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White)
-        Spacer(modifier = Modifier.height(16.dp))
+    val hPad = adaptiveHorizontalPadding()
+    val titleSp = adaptiveTitleSp()
+    val subtitleSp = adaptiveSubtitleSp()
+    val bodySp = adaptiveBodySp()
+    val colors = MaterialTheme.colorScheme
 
-        OutlinedTextField(
-            value = query,
-            onValueChange = { text -> viewModel.search(text) },
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Songs, Artists, Albums, Genres...", color = Color.Gray) },
-            leadingIcon = {
-                Icon(
-                    Icons.Default.Search,
-                    contentDescription = null,
-                    tint = Color.Gray
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        Column(
+            modifier = Modifier
+                .widthIn(max = 1000.dp)
+                .fillMaxSize()
+                .padding(horizontal = hPad, vertical = 12.dp)
+        ) {
+            Text(
+                "Search",
+                fontSize = titleSp,
+                fontWeight = FontWeight.Bold,
+                color = colors.onBackground
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+
+            OutlinedTextField(
+                value = query,
+                onValueChange = { text -> viewModel.search(text) },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                placeholder = {
+                    Text(
+                        "Songs, Artists, Albums, Genres...",
+                        color = colors.onSurfaceVariant,
+                        fontSize = bodySp
+                    )
+                },
+                leadingIcon = {
+                    Icon(
+                        Icons.Default.Search,
+                        contentDescription = null,
+                        tint = colors.onSurfaceVariant
+                    )
+                },
+                trailingIcon = {
+                    if (query.isNotEmpty()) {
+                        IconButton(onClick = { viewModel.search("") }) {
+                            Icon(Icons.Default.Close, contentDescription = "Clear", tint = colors.onSurfaceVariant)
+                        }
+                    }
+                },
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = colors.surfaceVariant,
+                    unfocusedContainerColor = colors.surfaceVariant,
+                    focusedBorderColor = Color.Transparent,
+                    unfocusedBorderColor = Color.Transparent,
+                    focusedTextColor = colors.onSurface,
+                    unfocusedTextColor = colors.onSurface
                 )
-            },
-            trailingIcon = {
-                if (query.isNotEmpty()) {
-                    IconButton(onClick = { viewModel.search("") }) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear", tint = Color.Gray)
+            )
+
+            if (query.isBlank()) {
+                Spacer(modifier = Modifier.height(20.dp))
+                Text(
+                    "Browse Genres",
+                    fontSize = subtitleSp,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.onBackground
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+
+            if (query.isNotBlank()) {
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(vertical = 8.dp)
+                ) {
+                    items(searchResult) { song ->
+                        SearchResultItemRow(
+                            title = song.title,
+                            imageUrl = song.imageUrl ?: "",
+                            artist = song.artist,
+                            onClick = { onClick(song) },
+                            onAddSongToPlaylistClick = { onAddSongToPlaylistClick(song) }
+                        )
                     }
                 }
-            },
-            shape = RoundedCornerShape(12.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color(0xFF282828),
-                unfocusedContainerColor = Color(0xFF282828),
-                focusedBorderColor = Color.Transparent,
-                unfocusedBorderColor = Color.Transparent,
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White
-            )
-        )
-
-        if(query.isBlank()) {
-            Spacer(modifier = Modifier.height(20.dp))
-            Text(
-                "Browse Genres",
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-        }
-        if (query.isNotBlank()) {
-            LazyColumn {
-                items(searchResult) { song ->
-                    SearchResultItemRow(
-                        title = song.title,
-                        imageUrl = song.imageUrl ?: "",
-                        artist = song.artist,
-                        onClick = { onClick(song) }
-                    )
-                }
-            }
-        } else {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(genres) { genre ->
-                    Box(
-                        modifier = Modifier
-                            .height(90.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(Color(0xFF282828))
-                            .padding(12.dp),
-                        contentAlignment = Alignment.TopStart
-                    ) {
-                        Text(
-                            genre,
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 16.sp
-                        )
+            } else {
+                LazyVerticalGrid(
+                    modifier = Modifier.weight(1f),
+                    columns = GridCells.Adaptive(minSize = 150.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 16.dp)
+                ) {
+                    items(genres) { genre ->
+                        Box(
+                            modifier = Modifier
+                                .heightIn(min = 90.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(colors.surfaceVariant)
+                                .padding(12.dp),
+                            contentAlignment = Alignment.TopStart
+                        ) {
+                            Text(
+                                genre,
+                                color = colors.onSurface,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = bodySp
+                            )
+                        }
                     }
                 }
             }

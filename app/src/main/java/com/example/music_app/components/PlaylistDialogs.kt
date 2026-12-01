@@ -1,5 +1,6 @@
-package com.example.music_app.presentation.library
+package com.example.music_app.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -22,20 +23,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.example.music_app.domain.model.Artist
-import com.example.music_app.domain.model.Playlist
-import com.example.music_app.domain.model.Song
-import com.example.music_app.presentation.artist.ArtistRow
-import com.example.music_app.ui.components.SongItemRow
-import com.example.music_app.ui.utils.adaptiveBodySp
-import com.example.music_app.ui.utils.adaptiveCaptionSp
-import com.example.music_app.ui.utils.adaptiveHorizontalPadding
-import com.example.music_app.ui.utils.adaptiveSubtitleSp
-import com.example.music_app.ui.utils.adaptiveThumbnailDp
-import com.example.music_app.ui.utils.adaptiveTitleSp
+import com.example.music_app.domain.model.song.Artist
+import com.example.music_app.domain.model.playlist.Playlist
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.utils.adaptiveBodySp
+import com.example.music_app.utils.adaptiveCaptionSp
+import com.example.music_app.utils.adaptiveHorizontalPadding
+import com.example.music_app.utils.adaptiveSubtitleSp
+import com.example.music_app.utils.adaptiveThumbnailDp
+import com.example.music_app.utils.adaptiveTitleSp
 
 @Composable
 fun CreatePlaylistDialog(onConfirm: (String) -> Unit, onDismiss: () -> Unit) {
@@ -331,25 +331,56 @@ fun PlaylistDetailScreen(
                 contentPadding = PaddingValues(bottom = 16.dp)
             ) {
                 itemsIndexed(songs, key = { _, s -> s.id }) { index, s ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Box(Modifier.weight(1f)) {
-                            SongItemRow(
-                                title = s.title,
-                                artist = s.artist,
-                                album = s.movie,
-                                duration = "",
-                                imageUrl = s.imageUrl ?: "",
-                                onClick = { onPlay(index) },
-                                onAddToPlaylistClick = { }
-                            )
+                    val dismissState = rememberSwipeToDismissBoxState(
+                        confirmValueChange = { value ->
+                            if (value == SwipeToDismissBoxValue.EndToStart) onRemove(s)
+                            false
                         }
-                        IconButton(
-                            onClick = { onRemove(s) }
+                    )
+                    val swiping = dismissState.dismissDirection == SwipeToDismissBoxValue.EndToStart
+                    val bgColor by animateColorAsState(
+                        targetValue = if (swiping) colors.error else Color.Transparent,
+                        label = "swipeBg"
+                    )
+
+                    SwipeToDismissBox(
+                        state = dismissState,
+                        enableDismissFromStartToEnd = false,
+                        backgroundContent = {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(bgColor)
+                                    .padding(end = 24.dp),
+                                contentAlignment = Alignment.CenterEnd
+                            ) {
+                                if (swiping) {
+                                    Icon(
+                                        Icons.Default.Delete,
+                                        contentDescription = "Remove",
+                                        tint = colors.onError
+                                    )
+                                }
+                            }
+                        }
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(colors.background)   // opaque, hides the red until you swipe
                         ) {
-                            Icon(Icons.Default.RemoveCircleOutline, contentDescription = "Remove", tint = colors.onSurfaceVariant)
+                            Box(Modifier.weight(1f)) {
+                                SongItemRow(
+                                    title = s.title,
+                                    artist = s.artist,
+                                    album = s.movie,
+                                    duration = "",
+                                    imageUrl = s.imageUrl ?: "",
+                                    onClick = { onPlay(index) },
+                                    onAddToPlaylistClick = { }
+                                )
+                            }
                         }
                     }
                 }

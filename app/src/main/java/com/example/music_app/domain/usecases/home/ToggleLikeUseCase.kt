@@ -1,6 +1,6 @@
 package com.example.music_app.domain.usecases.home
 
-import com.example.music_app.domain.repository.auth.MusicRepository
+import com.example.music_app.domain.repository.MusicRepository
 import jakarta.inject.Inject
 
 class ToggleLikeUseCase @Inject constructor(

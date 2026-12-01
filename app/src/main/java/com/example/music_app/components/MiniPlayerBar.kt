@@ -1,4 +1,4 @@
-package com.example.music_app.ui.components
+package com.example.music_app.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,10 +21,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.example.music_app.ui.utils.adaptiveBodySp
-import com.example.music_app.ui.utils.adaptiveCaptionSp
-import com.example.music_app.ui.utils.adaptiveMiniPlayerHeightDp
-import com.example.music_app.ui.utils.adaptiveThumbnailDp
+import com.example.music_app.utils.adaptiveBodySp
+import com.example.music_app.utils.adaptiveCaptionSp
+import com.example.music_app.utils.adaptiveMiniPlayerHeightDp
+import com.example.music_app.utils.adaptiveThumbnailDp
 
 @Composable
 fun MiniPlayerBar(

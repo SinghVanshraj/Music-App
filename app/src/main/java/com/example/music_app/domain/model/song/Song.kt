@@ -1,5 +1,6 @@
-package com.example.music_app.domain.model
+package com.example.music_app.domain.model.song
 
+import com.example.music_app.domain.model.playlist.CountRow
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 

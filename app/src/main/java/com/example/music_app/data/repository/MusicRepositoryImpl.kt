@@ -5,11 +5,11 @@ import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import com.example.music_app.data.paging.SongPagingSource
 import com.example.music_app.data.remote.MusicColumns
-import com.example.music_app.domain.model.LikeInsertDto
-import com.example.music_app.domain.model.MusicDto
-import com.example.music_app.domain.model.RandomMusicParams
-import com.example.music_app.domain.model.Song
-import com.example.music_app.domain.repository.auth.MusicRepository
+import com.example.music_app.domain.model.song.LikeInsertDto
+import com.example.music_app.domain.model.song.MusicDto
+import com.example.music_app.domain.model.song.RandomMusicParams
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.domain.repository.MusicRepository
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest

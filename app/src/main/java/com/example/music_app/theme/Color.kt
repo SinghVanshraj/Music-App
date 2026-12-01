@@ -1,4 +1,4 @@
-package com.example.music_app.ui.theme
+package com.example.music_app.theme
 
 import androidx.compose.ui.graphics.Color
 

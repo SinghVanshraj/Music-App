@@ -3,8 +3,9 @@ package com.example.music_app.data.repository
 import com.example.music_app.domain.model.auth.AuthSession
 import com.example.music_app.domain.model.auth.AuthUser
 import com.example.music_app.domain.model.auth.SessionState
-import com.example.music_app.domain.repository.auth.AuthRepository
+import com.example.music_app.domain.repository.AuthRepository
 import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.OtpType
 import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.status.SessionStatus
@@ -42,6 +43,8 @@ class AuthRepositoryImpl @Inject constructor(private val client: SupabaseClient)
 
     override suspend fun signOut(): Result<Unit> =
         runCatching{ client.auth.signOut() }
+
+    override suspend fun resendVerification(email: String): Result<Unit> = runCatching{ client.auth.resendEmail(type = OtpType.Email.SIGNUP, email) }
 
     override fun observeSession(): Flow<SessionState> = client.auth.sessionStatus.map { status ->
             when (status) {

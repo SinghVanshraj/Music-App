@@ -1,8 +1,7 @@
 package com.example.music_app.data.mapper
 
-import com.example.music_app.data.local.history_for_home.LastSongs
 import com.example.music_app.data.local.history_for_home.LastSongsEntity
-import com.example.music_app.domain.model.Song
+import com.example.music_app.domain.model.song.Song
 
 fun LastSongsEntity.toDomain(): Song =
     Song(

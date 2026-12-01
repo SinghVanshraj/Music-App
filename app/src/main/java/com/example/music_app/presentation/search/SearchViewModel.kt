@@ -2,8 +2,7 @@ package com.example.music_app.presentation.search
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.room.util.query
-import com.example.music_app.domain.model.Song
+import com.example.music_app.domain.model.song.Song
 import com.example.music_app.domain.usecases.search.SearchUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.FlowPreview

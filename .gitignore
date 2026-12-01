@@ -1,33 +1,39 @@
-<<<<<<< HEAD
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/app/src/main/java/com/example/music_app/Telegram Desktop/
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-=======
+
 # Gradle files
 .gradle/
 build/
 .kotlin/
 
-# Local configuration file (sdk path, etc)
+# Local configuration
 local.properties
+/local.properties
 
-# Log/OS Files
+# Android Studio / IntelliJ
+*.iml
+.idea/
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+
+# Project-specific folders and files
+/app/src/main/java/com/example/music_app/Telegram Desktop/
+
+# Accidentally uploaded files - never upload again
+mass_upload_data.sql
+mass_upload_storage.py
+supabase-schema-ikanmqwdjvttowsxomkl.svg
+
+# OS and log files
+.DS_Store
 *.log
 
-# Android Studio generated files and folders
+# Android build files
 captures/
 .externalNativeBuild/
 .cxx/
@@ -35,20 +41,12 @@ captures/
 *.apk
 output-metadata.json
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
 # Keystore files
 *.jks
 *.keystore
 
-# Google Services (e.g. APIs or Firebase)
+# Google Services
 google-services.json
 
-# Android Profiling
+# Android profiling
 *.hprof
->>>>>>> a511edfe40be1adb2bc7c0bd4a1c6eb38feca3ee

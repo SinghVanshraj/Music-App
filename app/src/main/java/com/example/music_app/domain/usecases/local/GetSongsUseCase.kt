@@ -1,6 +1,6 @@
 package com.example.music_app.domain.usecases.local
 
-import com.example.music_app.domain.repository.auth.LastSongsRepository
+import com.example.music_app.domain.repository.LastSongsRepository
 import javax.inject.Inject
 
 

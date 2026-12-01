@@ -3,8 +3,8 @@ package com.example.music_app.data.repository
 import com.example.music_app.data.local.history_for_home.LastSongsDao
 import com.example.music_app.data.mapper.toDomain
 import com.example.music_app.data.mapper.toEntity
-import com.example.music_app.domain.model.Song
-import com.example.music_app.domain.repository.auth.LastSongsRepository
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.domain.repository.LastSongsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject

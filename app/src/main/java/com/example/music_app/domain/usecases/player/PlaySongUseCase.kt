@@ -1,9 +1,9 @@
 package com.example.music_app.domain.usecases.player
 
-import com.example.music_app.domain.model.Song
-import com.example.music_app.domain.repository.auth.LastSongsRepository
-import com.example.music_app.domain.repository.auth.MusicRepository
-import com.example.music_app.domain.repository.auth.PlayerRepository
+import com.example.music_app.domain.model.song.Song
+import com.example.music_app.domain.repository.LastSongsRepository
+import com.example.music_app.domain.repository.MusicRepository
+import com.example.music_app.domain.repository.PlayerRepository
 import io.ktor.utils.io.CancellationException
 import javax.inject.Inject
 

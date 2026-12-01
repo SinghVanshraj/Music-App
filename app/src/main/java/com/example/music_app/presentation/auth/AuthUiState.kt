@@ -5,7 +5,8 @@ data class AuthUiState(
     val isLoading: Boolean = false,
     val isAuthenticated: Boolean = false,
     val isGuest: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    val pendingVerificationEmail: String? = null
 ) {
     val canEnterApp: Boolean get() = isAuthenticated || isGuest
 }
