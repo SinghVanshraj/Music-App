@@ -1,8 +1,10 @@
-package com.example.music_app.domain.model
+package com.example.music_app.domain.model.playlist
 
+import com.example.music_app.domain.model.song.MusicDto
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
+@Serializable
 data class Playlist(
     val id: String,
     val title: String,
@@ -13,6 +15,7 @@ data class Playlist(
 @Serializable data class MusicEmbedrow(val music: MusicDto)
 @Serializable data class CountRow(val count: Int)
 
+@Serializable
 data class PlaylistRow(
     val id: String,
     val name: String,

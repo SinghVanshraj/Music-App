@@ -65,3 +65,39 @@ data class RandomMusicParams(
 )
 
 enum class RepeatMode { OFF, ONE, ALL}
+
+data class Review(
+    val id: String,
+    val author: String,
+    val rating: Int,
+    val text: String,
+    val date: String,
+    val isMine: Boolean
+)
+
+data class Artist(
+    val id: String,
+    val name: String,
+    val about: String?,
+    val imageUrl: String?,
+    val songCount: Int
+)
+
+data class Album(
+    val name: String,
+    val songs: List<Song>,
+    val coverUrl: String?
+)
+
+@Serializable
+data class SingerRow(
+    val id: String,
+    val name: String,
+    val about: String?,
+    @SerialName("image_url") val imageUrl: String? = null,
+    @SerialName("music_singers") val musicSingers: List<CountRow> = emptyList()
+) {
+    fun toDomain() = Artist(
+        id, name, about, imageUrl, musicSingers.firstOrNull()?.count ?: 0
+    )
+}
